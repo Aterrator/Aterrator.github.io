@@ -302,8 +302,16 @@ section:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
 .back-links a:hover,.flip-close:hover{background:#f3f3f3;color:#101010}
 @media(max-width:920px){.flip-grid{grid-template-columns:minmax(0,370px)}}
 @media(max-width:380px){.face-back{padding:20px}.face-back li{font-size:13px}}
+
+/* Scroll-aware navigation */
+#navigation a{display:inline-block;transform-origin:center;white-space:nowrap;transition:color .3s ease,transform .38s cubic-bezier(.2,.8,.2,1),text-shadow .35s ease}
+#navigation a:is(:hover,:focus-visible,.is-current){color:#fff;transform:scale(1.13);text-shadow:0 0 8px #ffffff90,0 0 18px #ffffff45}
+#navigation a.is-current:after{width:100%;background:#fff;box-shadow:0 0 8px #ffffffa0}
+@media(max-width:920px){#navigation a{transform-origin:left center}}
+@media(prefers-reduced-motion:reduce){#navigation a{transition:none;transform:none}}
+
 </style>
-</head>
+<style>.qa-tabs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}.qa-tabs button{width:180px;max-width:100%;text-align:center;min-height:42px;font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;background:#141414;color:var(--muted);border:1px solid #444;border-radius:99px;padding:13px 20px;cursor:pointer;transition:color .25s,border-color .25s,box-shadow .25s}.qa-tabs button[aria-selected=true]{color:#fff;border-color:#aaa;box-shadow:0 0 16px #ffffff20}.qa-tabs button:hover{color:#fff}.qa-panel[hidden]{display:none}.qa-panel.turn-in{animation:qa-turn .45s cubic-bezier(.2,.7,.2,1) both}@keyframes qa-turn{from{opacity:0;transform:perspective(1000px) rotateY(-12deg) translateY(8px)}to{opacity:1;transform:perspective(1000px) rotateY(0)}}.metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}.metric-item{background:#121212;padding:22px;min-width:0}.metric-item:last-child{grid-column:1/-1;text-align:center}.metric-item strong{font-size:14px;font-weight:500;color:#eee}.metric-item p{font-size:13px;line-height:1.6;color:var(--muted);margin:8px 0 0}@media(max-width:720px){.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric-item{padding:15px}}@media(prefers-reduced-motion:reduce){.qa-panel.turn-in{animation:none}}</style></head>
 <body>
 <header>
   <div class="wrap nav">
@@ -323,7 +331,7 @@ section:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
         <div class="status reveal"><i></i><span class="eyebrow">PERSONAL PORTFOLIO · ATERRADOR</span></div>
         <div class="hero-kicker reveal">QUALITY ASSURANCE · ROBLOX</div>
         <h1 class="reveal"><span class="line">QA Tester</span><span class="line outline">&amp; Lead.</span></h1>
-        <p class="hero-copy reveal">I focus on <strong style="color:#f3f3f3;font-weight:400">QA Testing</strong> and also work as a <strong style="color:#f3f3f3;font-weight:400">QA Lead</strong>, helping identify issues, evaluate gameplay experiences, and maintain game quality. I also volunteer in translation and localization.</p>
+        <p class="hero-copy reveal">I combine <strong style="color:#f3f3f3;font-weight:400">QA Testing &amp; Leadership</strong> with a data-driven approach to Roblox experiences, connecting gameplay issues, player behavior and performance metrics to actionable improvements. I also volunteer in translation and localization.</p>
         <div class="role-line reveal"><strong>QA TESTING</strong> · QA LEAD · TRANSLATION</div>
         <div class="actions reveal">
           <a class="btn primary" href="#experiences">View experiences <span>↘</span></a>
@@ -342,13 +350,13 @@ section:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
     <div class="wrap">
       <div class="section-head reveal">
         <div class="section-label">01. MAIN SPECIALTY</div>
-        <div><h2>Quality is part of the experience.</h2><p class="lead">My main focus: testing games as a QA Tester and helping coordinate testing efforts as a QA Lead.</p></div>
+        <div><h2>Quality is part of the experience.</h2><p class="lead">My main focus is gameplay testing and QA leadership, supported by Roblox analytics to better understand and improve the player experience.</p></div>
       </div>
-      <div class="qa-intro reveal">
+      <div class="qa-switch reveal"><div class="qa-tabs" role="tablist" aria-label="QA specialties"><button type="button" role="tab" id="qa-tab-testing" aria-controls="qa-panel-testing" aria-selected="true">QA Testing</button><button type="button" role="tab" id="qa-tab-analytics" aria-controls="qa-panel-analytics" aria-selected="false" tabindex="-1">Roblox Analytics</button></div><div class="qa-panel" id="qa-panel-testing" role="tabpanel" aria-labelledby="qa-tab-testing"><div class="qa-intro reveal">
         <div class="qa-statement">It’s not just about finding bugs. It’s about understanding how a game should feel.</div>
-        <div class="qa-copy">I work in video game quality assurance, testing experiences, identifying issues, and evaluating mechanics, progression, and player behavior. I also take on QA leadership responsibilities, helping coordinate testing efforts and maintain a clear quality standard.<div class="qa-skills"><span>Gameplay testing</span><span>Bug reporting</span><span>Quality assurance</span><span>QA leadership</span></div></div>
+        <div class="qa-copy">I focus on gameplay testing, identifying and reproducing bugs, evaluating mechanics, progression, balancing and usability across different devices. I document issues with clear reproduction steps, expected and actual results, and severity to help developers understand and resolve them. As a QA Lead, I coordinate testing efforts, prioritise findings and support testers in maintaining consistent quality standards. When relevant, player data helps guide my testing priorities.<div class="qa-skills"><span>Gameplay testing</span><span>Bug reporting</span><span>Quality assurance</span><span>QA leadership</span></div></div>
       </div>
-    </div>
+    </div><div class="qa-panel" id="qa-panel-analytics" role="tabpanel" aria-labelledby="qa-tab-analytics" hidden><div class="qa-statement">From metrics to actionable QA insights.</div><p class="lead">I connect acquisition, engagement, retention and monetization signals with hands-on testing. I investigate funnel drop-offs, reproduce potential friction in the FTUE, progression and UI, and use benchmarks and A/B testing to evaluate hypotheses rather than assume causation.</p><div class="metric-grid"><div class="metric-item"><strong>CCU</strong><p>Concurrent players.</p></div><div class="metric-item"><strong>DAU / MAU</strong><p>Daily and monthly active users.</p></div><div class="metric-item"><strong>D1, D7 &amp; D30 Retention</strong><p>Players returning after one, seven and thirty days.</p></div><div class="metric-item"><strong>Average Playtime</strong><p>Average time spent playing.</p></div><div class="metric-item"><strong>ARPDAU</strong><p>Average revenue per daily active user.</p></div><div class="metric-item"><strong>ARPPU</strong><p>Average revenue per paying user.</p></div><div class="metric-item"><strong>Conversion Rate</strong><p>Percentage of players who make a purchase.</p></div><div class="metric-item"><strong>Qualified Play Through Rate (qPTR)</strong><p>Share of impressions leading to qualified play sessions.</p></div><div class="metric-item"><strong>FTUE</strong><p>First-time user experience.</p></div><div class="metric-item"><strong>Funnels</strong><p>Identify stages where players drop off.</p></div><div class="metric-item"><strong>A/B Testing</strong><p>Compare versions of mechanics or interfaces.</p></div><div class="metric-item"><strong>Benchmarks</strong><p>Compare metrics with similar experiences.</p></div><div class="metric-item"><strong>CTR / PTR</strong><p>Click-through and play-through rates to evaluate acquisition.</p></div></div></div></div></div>
   </section>
 
   <section id="lead">
@@ -358,8 +366,8 @@ section:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
         <div><h2>Beyond finding bugs: leading the testing.</h2><p class="lead">As a QA Lead and QA Manager, I help coordinate testing efforts, keep a clear quality standard and support the testers who are starting out.</p></div>
       </div>
       <div class="work-grid lead-grid reveal">
-        <article class="work-item"><div class="work-num">01. COORDINATION</div><h3>Organising the testing</h3><p>I help coordinate testing efforts and support efficient team delivery, refining testing workflows along the way.</p></article>
-        <article class="work-item"><div class="work-num">02. STANDARDS</div><h3>A clear quality bar</h3><p>I work to keep a consistent quality standard, so every game meets its community’s expectations.</p></article>
+        <article class="work-item"><div class="work-num">01. COORDINATION</div><h3>Organising the testing</h3><p>I help coordinate testing efforts and refine workflows, using player journey signals to guide targeted test coverage and prioritize potential friction points.</p></article>
+        <article class="work-item"><div class="work-num">02. STANDARDS</div><h3>A clear quality bar</h3><p>I aim to connect issue severity with player impact, turning analytics signals into reproducible test cases and actionable feedback for developers.</p></article>
         <article class="work-item"><div class="work-num">03. MENTORING</div><h3>Supporting new testers</h3><p>I dedicate part of my time to mentoring new QA testers, helping them build strong foundations as they enter the field.</p></article>
       </div>
       <h3 class="roles-title reveal">Lead Experiences. Click a card.</h3>
@@ -432,7 +440,7 @@ section:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
       <a class="report-showcase reveal" href="https://app.notion.com/p/Put-Out-Every-Fire-4399a85c0ab080f690bee853e43d3072?source=copy_link" target="_blank" rel="noopener noreferrer" aria-label="Open an example QA report in Notion in a new tab">
         <div class="report-top"><span class="tag">QA REPORT · NOTION</span><span class="meta">DOCUMENTATION EXAMPLE</span></div>
         <h3 class="report-title">Report example</h3>
-        <p class="report-copy">A closer look at my reporting style, how I present findings, and the way I organise information to make issues clear and actionable.</p>
+        <p class="report-copy">A closer look at my reporting style and how I organize findings into clear, actionable feedback. My approach also considers player impact and, when available, relevant analytics signals.</p>
         <div class="report-bottom"><span>OPEN REPORT IN NOTION</span><span class="report-link">VIEW EXAMPLE <b aria-hidden="true">↗</b></span></div>
       </a>
     </div>
@@ -442,10 +450,10 @@ section:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
     <div class="wrap">
       <div class="section-head reveal">
         <div class="section-label">05. SKILLS</div>
-        <div><h2>What I bring to a project.</h2><p class="lead">QA Testing comes first, supported by translation, community involvement, and clear communication. You will also find the tools I use.</p></div>
+        <div><h2>What I bring to a project.</h2><p class="lead">QA Testing comes first, supported by Roblox analytics, player experience evaluation, translation and clear communication. You will also find the tools I use.</p></div>
       </div>
       <div class="work-grid reveal">
-        <article class="work-item"><div class="work-num">01. QA</div><h3>QA Testing & QA Lead</h3><p>Gameplay testing, issue detection, and a focus on experience quality.</p></article>
+        <article class="work-item"><div class="work-num">01. QA</div><h3>QA Testing & QA Lead</h3><p>Gameplay testing, issue detection, funnel investigation and data-informed prioritization, with a focus on player experience.</p></article>
         <article class="work-item"><div class="work-num">02. LANGUAGE</div><h3>Translation & Localization</h3><p>Adapting text and content so it feels natural and connects with each community.</p></article>
         <article class="work-item"><div class="work-num">03. COMMUNITY</div><h3>Digital Communities</h3><p>Taking part in online spaces where communication matters.</p></article>
         <article class="work-item"><div class="work-num">04. DIGITAL</div><h3>Digital Projects</h3><p>An interest in the tools, experiences, and projects shaping the digital world.</p></article>
@@ -453,7 +461,7 @@ section:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
       </div>
       <div class="toolkit reveal">
         <div><h3>Skills</h3><ul><li>QA Testing</li><li>Leadership</li><li>Translation</li><li>Data Analysis</li><li>User Experience</li><li>Community</li><li>Roblox Studio Knowledge</li></ul></div>
-        <div><h3>Tools</h3><ul><li>Notion</li><li>Google Docs</li><li>GitHub</li><li>Trello</li><li>Crowdin</li><li>Imgur</li><li>Roblox Developer Forum</li><li>Microprofiler (In-game)</li><li>Developer console (In-game)</li></ul></div>
+        <div><h3>Tools</h3><ul><li>Notion</li><li>Google Docs</li><li>GitHub</li><li>Trello</li><li>Crowdin</li><li>Imgur</li><li>Roblox Developer Forum</li><li>Roblox Creator Analytics</li><li>Roblox Ads Manager</li><li>Microprofiler (In-game)</li><li>Developer console (In-game)</li></ul></div>
       </div>
     </div>
   </section>
@@ -487,9 +495,9 @@ section:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
         <div class="about-body">I take part in communities and projects across Steam, itch.io, Roblox, and Minecraft. I also volunteer as a translator for Lunar Client.</div>
       </div>
       <div class="work-grid about-cards reveal">
-        <article class="work-item"><div class="work-num">01. EXPERIENCE</div><h3>2+ Years in QA</h3><p>I have over two years of experience ensuring product quality, refining testing workflows, and supporting efficient team delivery.</p></article>
+        <article class="work-item"><div class="work-num">01. EXPERIENCE</div><h3>3+ Years in QA</h3><p>I have three years of experience ensuring product quality, refining testing workflows, and supporting efficient team delivery.</p></article>
         <article class="work-item"><div class="work-num">02. LANGUAGES</div><h3>English &amp; Spanish</h3><p>I’m fluent in both English and Spanish <em>(native Spanish speaker)</em>, allowing me to collaborate smoothly in diverse environments.</p></article>
-        <article class="work-item"><div class="work-num">03. CONFIDENTIALITY</div><h3>Able to Sign NDAs</h3><p>As a legal adult, I am fully able to sign NDAs and handle sensitive information responsibly.</p></article>
+        <article class="work-item"><div class="work-num">03. CONFIDENTIALITY</div><h3>Project Confidentiality</h3><p>I handle sensitive project information responsibly and respect confidentiality requirements. Any NDA arrangements are subject to applicable requirements.</p></article>
       </div>
     </div>
   </section>
@@ -635,6 +643,23 @@ document.querySelector('.hero-index').textContent=document.querySelectorAll('mai
  list.addEventListener('pointerleave',()=>{if(!list.contains(document.activeElement))show('')});
  list.addEventListener('focusout',()=>{setTimeout(()=>{if(!list.contains(document.activeElement)&&!list.matches(':hover'))show('')},0)});
 })();
+
+/* Scroll spy: select the section crossing the reading line. */
+(function(){
+ const links=Array.from(document.querySelectorAll('#navigation a[href^="#"]'));
+ const sections=links.map(link=>({link,section:document.getElementById(link.hash.slice(1))})).filter(item=>item.section);
+ const header=document.querySelector('header');let queued=false,active=null;
+ function update(){
+  queued=false;const line=header.getBoundingClientRect().bottom+Math.min(180,window.innerHeight*.22);let next=null;
+  for(const item of sections){if(item.section.getBoundingClientRect().top<=line)next=item;else break;}
+  if(window.scrollY>0 && window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-4)next=sections[sections.length-1];
+  if(next===active)return;active=next;
+  for(const item of sections){const current=item===next;item.link.classList.toggle('is-current',current);if(current)item.link.setAttribute('aria-current','location');else item.link.removeAttribute('aria-current');}
+ }
+ function schedule(){if(!queued){queued=true;requestAnimationFrame(update);}}
+ window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);window.addEventListener('load',schedule);window.addEventListener('hashchange',schedule);update();
+})();
+
 </script>
-</body>
+<script>(()=>{const tabs=[...document.querySelectorAll('.qa-tabs [role=tab]')];function select(tab){tabs.forEach(t=>{const active=t===tab;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;const panel=document.getElementById(t.getAttribute('aria-controls'));panel.hidden=!active;panel.classList.remove('turn-in');if(active){void panel.offsetWidth;panel.classList.add('turn-in');}})}tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>select(tab));tab.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const next=tabs[e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+1)%tabs.length];select(next);next.focus();}})});})();</script></body>
 </html>
